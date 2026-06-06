@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SINIC — Panel de datos</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="sidebar-header">
+      <span class="logo">SINIC</span>
+      <span class="sub">Sistema de Información</span>
+    </div>
+    <nav>
+      <p class="nav-label">Navegación</p>
+      <ul class="nav-menu">
+        <li class="nav-item active" onclick="mostrarSeccion('datos')">
+          <span class="nav-icon">⬡</span> Base de Datos
+        </li>
+        <li class="nav-item" onclick="mostrarSeccion('aprende-sinic')">
+          <span class="nav-icon">◈</span> Aprende SINIC
+        </li>
+        <li class="nav-item" onclick="mostrarSeccion('aprende-uml')">
+          <span class="nav-icon">◇</span> Aprende UML
+        </li>
+        <li class="nav-item" onclick="mostrarSeccion('modelo')">
+          <span class="nav-icon">⬡</span> Modelo de Datos
+        </li>
+      </ul>
+
+      <div id="tablas-nav" class="tablas-nav">
+        <p class="nav-label">Tablas</p>
+        <ul id="tabla-lista"></ul>
+      </div>
+    </nav>
+  </aside>
+
+  <!-- CONTENIDO PRINCIPAL -->
+  <main class="main">
+
+    <!-- ======================== SECCIÓN: BASE DE DATOS ======================== -->
+    <section id="sec-datos" class="seccion active">
+      <header class="topbar">
+        <h1 id="titulo-tabla">Selecciona una tabla</h1>
+        <div class="actions">
+          <button id="btn-sql" onclick="mostrarSQL()">⌨ SQL</button>
+        </div>
+      </header>
+
+      <div id="panel-sql" class="sql-panel hidden">
+        <textarea id="sql-input" placeholder="SELECT * FROM mi_tabla LIMIT 10"></textarea>
+        <button onclick="ejecutarSQL()">Ejecutar</button>
+      </div>
+
+      <div id="stats" class="stats hidden">
+        <span id="stat-total"></span>
+        <div class="paginacion">
+          <button id="btn-prev" onclick="cambiarPagina(-1)">← Anterior</button>
+          <span id="stat-pagina"></span>
+          <button id="btn-next" onclick="cambiarPagina(1)">Siguiente →</button>
+        </div>
+      </div>
+
+      <div class="tabla-wrapper">
+        <table id="tabla">
+          <thead id="tabla-head"></thead>
+          <tbody id="tabla-body"></tbody>
+        </table>
+        <div id="empty" class="empty">Selecciona una tabla del panel izquierdo</div>
+      </div>
+    </section>
+
+    <!-- ======================== SECCIÓN: APRENDE SINIC ======================== -->
+    <section id="sec-aprende-sinic" class="seccion">
+      <header class="topbar">
+        <h1>Aprende SINIC</h1>
+      </header>
+      <div class="contenido-educativo">
+
+        <!-- Resolución 301 -->
+        <div class="edu-card">
+          <div class="edu-card-header" onclick="toggleCard(this)">
+            <div class="edu-card-title">
+              <span class="edu-badge res">Resolución</span>
+              <h2>Resolución 301 — Definiciones clave</h2>
+            </div>
+            <span class="toggle-icon">▾</span>
+          </div>
+          <div class="edu-card-body">
+            <p class="edu-intro">La Resolución 301 de 2021 del IGAC establece los lineamientos técnicos para el catastro multipropósito en Colombia. Su artículo de definiciones es la base conceptual de todo el sistema.</p>
+            <div class="definiciones-grid">
+              <div class="def-item">
+                <span class="def-term">Catastro Multipropósito</span>
+                <p>Sistema integrado de información que va más allá del valor fiscal: conecta el territorio con la identidad jurídica, social y económica de los predios.</p>
+              </div>
+              <div class="def-item">
+                <span class="def-term">Predio</span>
+                <p>Porción de tierra con límites definidos, susceptible de ser objeto de derechos de propiedad. Puede ser urbano o rural.</p>
+              </div>
+              <div class="def-item">
+                <span class="def-term">Unidad Predial</span>
+                <p>Unidad básica del catastro. Corresponde a un predio con sus características físicas, jurídicas y económicas debidamente registradas.</p>
+              </div>
+              <div class="def-item">
+                <span class="def-term">Interesado</span>
+                <p>Persona natural o jurídica que tiene un derecho, restricción o responsabilidad sobre un predio (propietario, poseedor, ocupante, etc.).</p>
+              </div>
+              <div class="def-item">
+                <span class="def-term">Derecho Real</span>
+                <p>Vínculo jurídico directo entre una persona y un bien inmueble. Incluye propiedad, usufructo, servidumbre, hipoteca, entre otros.</p>
+              </div>
+              <div class="def-item">
+                <span class="def-term">Levantamiento Catastral</span>
+                <p>Proceso de captura de información física y jurídica de los predios para incorporarlos o actualizarlos en el catastro.</p>
+              </div>
+              <div class="def-item">
+                <span class="def-term">Mutación Catastral</span>
+                <p>Cambio que afecta los datos de un predio registrado: subdivisión, englobamiento, cambio de propietario, etc.</p>
+              </div>
+              <div class="def-item">
+                <span class="def-term">SINIC</span>
+                <p>Sistema de Información Nacional para el Catastro. Repositorio oficial de datos catastrales a nivel nacional.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ISO 19152 -->
+        <div class="edu-card">
+          <div class="edu-card-header" onclick="toggleCard(this)">
+            <div class="edu-card-title">
+              <span class="edu-badge iso">ISO</span>
+              <h2>Estándares ISO 19152 — LADM</h2>
+            </div>
+            <span class="toggle-icon">▾</span>
+          </div>
+          <div class="edu-card-body">
+            <p class="edu-intro">El <strong>Land Administration Domain Model (LADM)</strong> es una familia de normas ISO que define cómo modelar la información sobre tierras de manera internacional, interoperable y coherente.</p>
+
+            <div class="iso-partes">
+              <div class="iso-parte">
+                <div class="iso-numero">19152-1:2024</div>
+                <div class="iso-contenido">
+                  <h3>Parte 1 — Marco y conceptos básicos</h3>
+                  <p>Define el modelo conceptual general: qué es una unidad administrativa, un interesado, un derecho y una unidad espacial. Es el vocabulario común de todo el sistema catastral.</p>
+                  <ul>
+                    <li>Modelo abstracto de administración de tierras</li>
+                    <li>Clases principales: LA_Party, LA_Right, LA_BAUnit, LA_SpatialUnit</li>
+                    <li>Base para todas las demás partes</li>
+                  </ul>
+                </div>
+              </div>
+
+              <div class="iso-parte">
+                <div class="iso-numero">19152-2:2025</div>
+                <div class="iso-contenido">
+                  <h3>Parte 2 — Registro de la propiedad</h3>
+                  <p>Extiende el modelo para cubrir los sistemas de registro inmobiliario: escrituras, folios de matrícula, hipotecas y restricciones legales sobre predios.</p>
+                  <ul>
+                    <li>Relación entre catastro y registro</li>
+                    <li>Documentos fuente y validez jurídica</li>
+                    <li>Historial de transacciones de tierras</li>
+                  </ul>
+                </div>
+              </div>
+
+              <div class="iso-parte">
+                <div class="iso-numero">19152-3:2024</div>
+                <div class="iso-contenido">
+                  <h3>Parte 3 — Territorio indígena y comunidades</h3>
+                  <p>Modela los derechos colectivos, territorios ancestrales y formas no convencionales de tenencia de tierra, reconociendo la diversidad jurídica.</p>
+                  <ul>
+                    <li>Derechos colectivos e indígenas</li>
+                    <li>Territorios comunitarios</li>
+                    <li>Restricciones especiales de uso</li>
+                  </ul>
+                </div>
+              </div>
+
+              <div class="iso-parte">
+                <div class="iso-numero">19152-4:2025</div>
+                <div class="iso-contenido">
+                  <h3>Parte 4 — Valuación</h3>
+                  <p>Proporciona un modelo estándar para representar el valor de los predios: avalúos comerciales, catastrales y fiscales con sus metodologías.</p>
+                  <ul>
+                    <li>Tipos de avalúo y metodologías</li>
+                    <li>Unidades de valuación</li>
+                    <li>Integración con información fiscal</li>
+                  </ul>
+                </div>
+              </div>
+
+              <div class="iso-parte">
+                <div class="iso-numero">19152-5:2025</div>
+                <div class="iso-contenido">
+                  <h3>Parte 5 — Planificación del uso del suelo</h3>
+                  <p>Integra los planes de ordenamiento territorial (POT) con el catastro, permitiendo modelar zonas, usos permitidos y restricciones espaciales.</p>
+                  <ul>
+                    <li>Zonas de uso del suelo</li>
+                    <li>Planes de ordenamiento territorial</li>
+                    <li>Restricciones y condicionamientos de uso</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- INTERLIS -->
+        <div class="edu-card">
+          <div class="edu-card-header" onclick="toggleCard(this)">
+            <div class="edu-card-title">
+              <span class="edu-badge interlis">INTERLIS</span>
+              <h2>INTERLIS — Lenguaje de modelado geoespacial</h2>
+            </div>
+            <span class="toggle-icon">▾</span>
+          </div>
+          <div class="edu-card-body">
+            <p class="edu-intro">INTERLIS es un lenguaje formal para describir modelos de datos geoespaciales. Fue desarrollado en Suiza y es ampliamente usado en catastro para garantizar que los datos sean interoperables entre diferentes sistemas.</p>
+            <div class="concepto-grid">
+              <div class="concepto-item">
+                <span class="concepto-icon">◈</span>
+                <h4>¿Qué hace?</h4>
+                <p>Define la estructura exacta de los datos: qué campos tiene cada objeto, qué tipo de dato es, qué relaciones existen entre objetos.</p>
+              </div>
+              <div class="concepto-item">
+                <span class="concepto-icon">◈</span>
+                <h4>¿Por qué usarlo?</h4>
+                <p>Garantiza que los datos de catastro sean consistentes sin importar qué software los genera o los consume. Es el "contrato" entre sistemas.</p>
+              </div>
+              <div class="concepto-item">
+                <span class="concepto-icon">◈</span>
+                <h4>Validación</h4>
+                <p>Permite verificar automáticamente si un archivo de datos cumple con el modelo definido, detectando errores antes de integrar información.</p>
+              </div>
+              <div class="concepto-item">
+                <span class="concepto-icon">◈</span>
+                <h4>En Colombia</h4>
+                <p>El modelo LADM-COL está escrito en INTERLIS. Esto significa que todos los gestores catastrales deben entregar sus datos en un formato validable contra ese modelo.</p>
+              </div>
+            </div>
+
+            <div class="codigo-ejemplo">
+              <p class="codigo-label">Ejemplo de definición INTERLIS</p>
+              <pre><code>MODEL LADM_COL (es) =
+  TOPIC Catastro =
+    CLASS Predio =
+      numero_predial : TEXT*30;
+      area : 0.00 .. 9999999.99;
+      tipo : (urbano, rural);
+    END Predio;
+  END Catastro;
+END LADM_COL.</code></pre>
+            </div>
+
+            <!-- XTF -->
+            <div class="xtf-box">
+              <h3>📄 Formato XTF — Transfer Format</h3>
+              <p>XTF (INTERLIS Transfer Format) es el formato de archivo usado para <strong>intercambiar datos</strong> definidos en modelos INTERLIS. Es un XML estructurado según las reglas del modelo.</p>
+              <div class="xtf-caracteristicas">
+                <div class="xtf-item">
+                  <strong>Basado en XML</strong>
+                  <p>Legible por humanos y máquinas. Se puede abrir con cualquier editor de texto.</p>
+                </div>
+                <div class="xtf-item">
+                  <strong>Validable</strong>
+                  <p>Herramientas como ili2db verifican que el XTF sea conforme al modelo INTERLIS.</p>
+                </div>
+                <div class="xtf-item">
+                  <strong>Cargable a BD</strong>
+                  <p>Con ili2pg los datos XTF se importan directamente a PostgreSQL/PostGIS.</p>
+                </div>
+              </div>
+              <div class="codigo-ejemplo">
+                <p class="codigo-label">Ejemplo de archivo XTF</p>
+                <pre><code>&lt;?xml version="1.0" encoding="UTF-8"?&gt;
+&lt;TRANSFER xmlns="http://www.interlis.ch/INTERLIS2.3"&gt;
+  &lt;DATASECTION&gt;
+    &lt;Catastro.Predio TID="1"&gt;
+      &lt;numero_predial&gt;01-001-0001-0000-000&lt;/numero_predial&gt;
+      &lt;area&gt;500.00&lt;/area&gt;
+      &lt;tipo&gt;urbano&lt;/tipo&gt;
+    &lt;/Catastro.Predio&gt;
+  &lt;/DATASECTION&gt;
+&lt;/TRANSFER&gt;</code></pre>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ======================== SECCIÓN: APRENDE UML ======================== -->
+    <section id="sec-aprende-uml" class="seccion">
+      <header class="topbar">
+        <h1>Aprende UML</h1>
+      </header>
+      <div class="contenido-educativo">
+
+        <!-- Qué es UML -->
+        <div class="edu-card">
+          <div class="edu-card-header" onclick="toggleCard(this)">
+            <div class="edu-card-title">
+              <span class="edu-badge uml">UML</span>
+              <h2>¿Qué es UML?</h2>
+            </div>
+            <span class="toggle-icon">▾</span>
+          </div>
+          <div class="edu-card-body">
+            <p class="edu-intro">UML (Unified Modeling Language) es un lenguaje visual estándar para describir, diseñar y documentar sistemas de software y modelos de datos. Es como un "plano arquitectónico" para los sistemas de información.</p>
+            <div class="concepto-grid">
+              <div class="concepto-item">
+                <span class="concepto-icon">◇</span>
+                <h4>Estandarizado</h4>
+                <p>Creado por el OMG (Object Management Group). Todo el mundo que conoce UML entiende el mismo diagrama sin importar el idioma.</p>
+              </div>
+              <div class="concepto-item">
+                <span class="concepto-icon">◇</span>
+                <h4>Visual</h4>
+                <p>Usa símbolos gráficos (cajas, flechas, rombos) que hacen los modelos más fáciles de entender que el código o el texto.</p>
+              </div>
+              <div class="concepto-item">
+                <span class="concepto-icon">◇</span>
+                <h4>En catastro</h4>
+                <p>Los modelos LADM e INTERLIS se expresan en UML. Entender UML permite leer los modelos de datos del SINIC directamente.</p>
+              </div>
+              <div class="concepto-item">
+                <span class="concepto-icon">◇</span>
+                <h4>Tipos de diagramas</h4>
+                <p>UML tiene 14 tipos de diagramas. En catastro el más usado es el <strong>Diagrama de Clases</strong>.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Diagramas de Clases -->
+        <div class="edu-card">
+          <div class="edu-card-header" onclick="toggleCard(this)">
+            <div class="edu-card-title">
+              <span class="edu-badge uml">UML</span>
+              <h2>Diagramas de Clases</h2>
+            </div>
+            <span class="toggle-icon">▾</span>
+          </div>
+          <div class="edu-card-body">
+            <p class="edu-intro">El diagrama de clases describe la estructura de un sistema mostrando sus clases, atributos y las relaciones entre ellas. En LADM-COL, cada tabla de la base de datos corresponde a una clase UML.</p>
+
+            <h3 class="sub-titulo">¿Qué es una Clase?</h3>
+            <p>Una clase es una plantilla que describe un tipo de objeto del mundo real. En catastro, ejemplos de clases son: <code>Predio</code>, <code>Interesado</code>, <code>Derecho</code>.</p>
+
+            <div class="uml-diagrama">
+              <div class="uml-clase">
+                <div class="uml-clase-nombre">Predio</div>
+                <div class="uml-clase-atribs">
+                  <div class="uml-atrib"><span class="vis">+</span> numero_predial : String</div>
+                  <div class="uml-atrib"><span class="vis">+</span> area : Decimal</div>
+                  <div class="uml-atrib"><span class="vis">+</span> tipo : Enum</div>
+                  <div class="uml-atrib"><span class="vis">-</span> fecha_creacion : Date</div>
+                  <div class="uml-atrib"><span class="vis">#</span> id_municipio : Integer</div>
+                </div>
+              </div>
+              <div class="uml-relacion">
+                <div class="uml-flecha">◇ 1 ────────── * ▷</div>
+                <div class="uml-rel-label">tiene</div>
+              </div>
+              <div class="uml-clase">
+                <div class="uml-clase-nombre">Derecho</div>
+                <div class="uml-clase-atribs">
+                  <div class="uml-atrib"><span class="vis">+</span> tipo : String</div>
+                  <div class="uml-atrib"><span class="vis">+</span> fecha_inicio : Date</div>
+                  <div class="uml-atrib"><span class="vis">+</span> descripcion : Text</div>
+                </div>
+              </div>
+            </div>
+
+            <h3 class="sub-titulo">Atributos — Visibilidad</h3>
+            <div class="visibilidad-tabla">
+              <div class="vis-fila header">
+                <span>Símbolo</span><span>Nombre</span><span>Significado</span>
+              </div>
+              <div class="vis-fila">
+                <span class="vis-sym pub">+</span>
+                <span>Public</span>
+                <span>Accesible desde cualquier parte del sistema</span>
+              </div>
+              <div class="vis-fila">
+                <span class="vis-sym pri">−</span>
+                <span>Private</span>
+                <span>Solo accesible dentro de la misma clase</span>
+              </div>
+              <div class="vis-fila">
+                <span class="vis-sym pro">#</span>
+                <span>Protected</span>
+                <span>Accesible por la clase y sus subclases</span>
+              </div>
+              <div class="vis-fila">
+                <span class="vis-sym pkg">~</span>
+                <span>Package</span>
+                <span>Accesible dentro del mismo paquete/módulo</span>
+              </div>
+            </div>
+
+            <h3 class="sub-titulo">Tipos de Relaciones</h3>
+            <div class="relaciones-lista">
+              <div class="rel-item">
+                <div class="rel-simbolo">────────▷</div>
+                <div>
+                  <strong>Asociación:</strong> Relación general entre dos clases. Ej: un Predio está en un Municipio.
+                </div>
+              </div>
+              <div class="rel-item">
+                <div class="rel-simbolo">◇────────</div>
+                <div>
+                  <strong>Agregación:</strong> Una clase contiene a otra, pero pueden existir de forma independiente. Ej: un Municipio tiene Predios.
+                </div>
+              </div>
+              <div class="rel-item">
+                <div class="rel-simbolo">◆────────</div>
+                <div>
+                  <strong>Composición:</strong> Una clase contiene a otra y la "posee". Si el contenedor se elimina, el contenido también. Ej: un Predio tiene Linderos.
+                </div>
+              </div>
+              <div class="rel-item">
+                <div class="rel-simbolo">- - - -▷</div>
+                <div>
+                  <strong>Herencia:</strong> Una clase extiende a otra. Ej: PredioUrbano hereda de Predio.
+                </div>
+              </div>
+            </div>
+
+            <h3 class="sub-titulo">Multiplicidad</h3>
+            <div class="mult-grid">
+              <div class="mult-item"><code>1</code> Exactamente uno</div>
+              <div class="mult-item"><code>0..1</code> Cero o uno (opcional)</div>
+              <div class="mult-item"><code>*</code> Cero o muchos</div>
+              <div class="mult-item"><code>1..*</code> Uno o muchos</div>
+              <div class="mult-item"><code>2..5</code> Entre 2 y 5</div>
+              <div class="mult-item"><code>0..*</code> Cualquier cantidad</div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ======================== SECCIÓN: MODELO DE DATOS ======================== -->
+    <section id="sec-modelo" class="seccion">
+      <header class="topbar">
+        <h1>Modelo de Datos SINIC</h1>
+      </header>
+      <div class="contenido-educativo">
+
+        <!-- Tabs de CRUD -->
+        <div class="crud-tabs">
+          <button class="crud-tab active" onclick="mostrarCrud('admin')">Unidad Administrativa</button>
+          <button class="crud-tab" onclick="mostrarCrud('espacial')">Unidad Espacial</button>
+          <button class="crud-tab" onclick="mostrarCrud('interesados')">Interesados</button>
+          <button class="crud-tab" onclick="mostrarCrud('topografia')">Topografía</button>
+          <button class="crud-tab" onclick="mostrarCrud('cartografia')">Cartografía</button>
+        </div>
+
+        <!-- CRUD: Unidad Administrativa -->
+        <div id="crud-admin" class="crud-panel active">
+          <div class="crud-header">
+            <h2>CRUD — Unidad Administrativa</h2>
+            <p>Gestión de las unidades administrativas del catastro: departamentos, municipios, comunas y corregimientos.</p>
+          </div>
+          <div class="crud-acciones">
+            <button class="crud-btn crear" onclick="abrirModal('admin','crear')">＋ Crear</button>
+            <button class="crud-btn listar" onclick="abrirModal('admin','listar')">≡ Listar</button>
+            <button class="crud-btn editar" onclick="abrirModal('admin','editar')">✎ Editar</button>
+            <button class="crud-btn eliminar" onclick="abrirModal('admin','eliminar')">✕ Eliminar</button>
+          </div>
+          <div class="crud-sql-ref">
+            <p class="codigo-label">Referencia SQL</p>
+            <pre><code>-- Crear
+INSERT INTO unidad_administrativa (nombre, tipo, codigo, id_padre)
+VALUES ('Bogotá D.C.', 'municipio', '11001', NULL);
+
+-- Leer
+SELECT * FROM unidad_administrativa WHERE tipo = 'municipio';
+
+-- Actualizar
+UPDATE unidad_administrativa SET nombre = 'Nuevo Nombre' WHERE id = 1;
+
+-- Eliminar
+DELETE FROM unidad_administrativa WHERE id = 1;</code></pre>
+          </div>
+        </div>
+
+        <!-- CRUD: Unidad Espacial -->
+        <div id="crud-espacial" class="crud-panel">
+          <div class="crud-header">
+            <h2>CRUD — Unidad Espacial</h2>
+            <p>Gestión de las unidades espaciales: predios, parcelas y polígonos con su geometría asociada.</p>
+          </div>
+          <div class="crud-acciones">
+            <button class="crud-btn crear" onclick="abrirModal('espacial','crear')">＋ Crear</button>
+            <button class="crud-btn listar" onclick="abrirModal('espacial','listar')">≡ Listar</button>
+            <button class="crud-btn editar" onclick="abrirModal('espacial','editar')">✎ Editar</button>
+            <button class="crud-btn eliminar" onclick="abrirModal('espacial','eliminar')">✕ Eliminar</button>
+          </div>
+          <div class="crud-sql-ref">
+            <p class="codigo-label">Referencia SQL</p>
+            <pre><code>-- Crear (con geometría PostGIS)
+INSERT INTO unidad_espacial (numero_predial, area, geom, tipo)
+VALUES ('01-001-0001', 500.00,
+  ST_GeomFromText('POLYGON((...))', 4326), 'urbano');
+
+-- Leer con área calculada
+SELECT id, numero_predial, ST_Area(geom) as area_calc
+FROM unidad_espacial;
+
+-- Actualizar geometría
+UPDATE unidad_espacial
+SET geom = ST_GeomFromText('POLYGON((...))', 4326)
+WHERE id = 1;
+
+-- Eliminar
+DELETE FROM unidad_espacial WHERE id = 1;</code></pre>
+          </div>
+        </div>
+
+        <!-- CRUD: Interesados -->
+        <div id="crud-interesados" class="crud-panel">
+          <div class="crud-header">
+            <h2>CRUD — Interesados</h2>
+            <p>Gestión de personas naturales y jurídicas con derechos, restricciones o responsabilidades sobre predios.</p>
+          </div>
+          <div class="crud-acciones">
+            <button class="crud-btn crear" onclick="abrirModal('interesados','crear')">＋ Crear</button>
+            <button class="crud-btn listar" onclick="abrirModal('interesados','listar')">≡ Listar</button>
+            <button class="crud-btn editar" onclick="abrirModal('interesados','editar')">✎ Editar</button>
+            <button class="crud-btn eliminar" onclick="abrirModal('interesados','eliminar')">✕ Eliminar</button>
+          </div>
+          <div class="crud-sql-ref">
+            <p class="codigo-label">Referencia SQL</p>
+            <pre><code>-- Crear interesado persona natural
+INSERT INTO interesado (tipo_documento, numero_documento,
+  primer_nombre, primer_apellido, tipo_interesado)
+VALUES ('CC', '12345678', 'María', 'García', 'natural');
+
+-- Leer con predios asociados
+SELECT i.*, ue.numero_predial
+FROM interesado i
+JOIN derecho d ON d.id_interesado = i.id
+JOIN unidad_espacial ue ON ue.id = d.id_unidad_espacial;
+
+-- Actualizar
+UPDATE interesado SET primer_nombre = 'Ana' WHERE id = 1;
+
+-- Eliminar (verificar derechos activos primero)
+DELETE FROM interesado WHERE id = 1;</code></pre>
+          </div>
+        </div>
+
+        <!-- CRUD: Topografía -->
+        <div id="crud-topografia" class="crud-panel">
+          <div class="crud-header">
+            <h2>CRUD — Topografía y Representación</h2>
+            <p>Gestión de datos topográficos, puntos de control, vértices y representaciones gráficas del territorio.</p>
+          </div>
+          <div class="crud-acciones">
+            <button class="crud-btn crear" onclick="abrirModal('topografia','crear')">＋ Crear</button>
+            <button class="crud-btn listar" onclick="abrirModal('topografia','listar')">≡ Listar</button>
+            <button class="crud-btn editar" onclick="abrirModal('topografia','editar')">✎ Editar</button>
+            <button class="crud-btn eliminar" onclick="abrirModal('topografia','eliminar')">✕ Eliminar</button>
+          </div>
+          <div class="crud-sql-ref">
+            <p class="codigo-label">Referencia SQL</p>
+            <pre><code>-- Crear punto topográfico
+INSERT INTO punto_topografico (nombre, coordenada_x,
+  coordenada_y, altitud, sistema_referencia)
+VALUES ('PT-001', 1004523.45, 993412.78, 2600.00, 'MAGNA-SIRGAS');
+
+-- Leer con transformación de coordenadas
+SELECT nombre,
+  ST_X(geom) as longitud,
+  ST_Y(geom) as latitud
+FROM punto_topografico;
+
+-- Actualizar altitud
+UPDATE punto_topografico SET altitud = 2610.50 WHERE id = 1;
+
+-- Eliminar
+DELETE FROM punto_topografico WHERE id = 1;</code></pre>
+          </div>
+        </div>
+
+        <!-- CRUD: Cartografía -->
+        <div id="crud-cartografia" class="crud-panel">
+          <div class="crud-header">
+            <h2>CRUD — Cartografía Catastral</h2>
+            <p>Gestión de capas cartográficas, planchas, nomenclaturas y elementos de referencia geográfica.</p>
+          </div>
+          <div class="crud-acciones">
+            <button class="crud-btn crear" onclick="abrirModal('cartografia','crear')">＋ Crear</button>
+            <button class="crud-btn listar" onclick="abrirModal('cartografia','listar')">≡ Listar</button>
+            <button class="crud-btn editar" onclick="abrirModal('cartografia','editar')">✎ Editar</button>
+            <button class="crud-btn eliminar" onclick="abrirModal('cartografia','eliminar')">✕ Eliminar</button>
+          </div>
+          <div class="crud-sql-ref">
+            <p class="codigo-label">Referencia SQL</p>
+            <pre><code>-- Crear capa cartográfica
+INSERT INTO cartografia_catastral (nombre_capa, escala,
+  fecha_vuelo, sistema_proyeccion, geom)
+VALUES ('Plancha_001', 1000, '2023-06-15',
+  'MAGNA-SIRGAS / CTM12',
+  ST_GeomFromText('POLYGON((...))', 9377));
+
+-- Leer capas disponibles
+SELECT nombre_capa, escala, fecha_vuelo
+FROM cartografia_catastral
+ORDER BY fecha_vuelo DESC;
+
+-- Actualizar escala
+UPDATE cartografia_catastral SET escala = 2000 WHERE id = 1;
+
+-- Eliminar
+DELETE FROM cartografia_catastral WHERE id = 1;</code></pre>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- MODAL CRUD -->
+  <div id="modal-overlay" class="modal-overlay hidden" onclick="cerrarModal()">
+    <div class="modal" onclick="event.stopPropagation()">
+      <div class="modal-header">
+        <h3 id="modal-titulo">Acción</h3>
+        <button onclick="cerrarModal()" class="modal-close">✕</button>
+      </div>
+      <div class="modal-body" id="modal-body"></div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
